@@ -1,0 +1,3 @@
+# Normaliza line endings para LF em todos os sistemas
+* text=auto eol=lf
+*.bat text eol=crlf
