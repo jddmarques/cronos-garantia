@@ -43,21 +43,23 @@ const ExportButtons: React.FC<Props> = ({ receiptRef }) => {
         Exportar certificado
       </p>
 
-      {/* PNG — principal CTA */}
+      {/* PNG — CTA principal verde */}
       <button
         onClick={handleExportPNG}
         disabled={isExporting}
-        className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-xl font-semibold text-sm
+        className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-xl font-bold text-sm
                    disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200
                    hover:brightness-110 active:scale-[0.98]"
         style={{
-          background: 'linear-gradient(135deg, #C9A94A 0%, #E8C97A 50%, #C9A94A 100%)',
-          color: '#0D0D0D',
-          boxShadow: '0 4px 20px rgba(201,169,74,0.28)',
+          background: '#3DFF5E',
+          color: '#0A0A0A',
+          boxShadow: '0 4px 20px rgba(61,255,94,0.3)',
+          fontFamily: "'Montserrat', sans-serif",
+          letterSpacing: '0.04em',
         }}
       >
         {isExporting ? <SpinnerIcon /> : <DownloadIcon />}
-        {isExporting ? 'Gerando…' : 'Baixar PNG'}
+        {isExporting ? 'Gerando…' : 'BAIXAR PNG'}
       </button>
 
       {/* PDF */}
@@ -65,7 +67,7 @@ const ExportButtons: React.FC<Props> = ({ receiptRef }) => {
         onClick={handleExportPDF}
         disabled={isExporting}
         className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-xl font-semibold text-sm
-                   text-white border border-white/12 bg-white/5
+                   text-white border border-white/10 bg-white/5
                    hover:bg-white/10 hover:border-white/20
                    disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200
                    active:scale-[0.98]"

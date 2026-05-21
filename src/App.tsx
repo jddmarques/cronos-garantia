@@ -40,7 +40,7 @@ const App: React.FC = () => {
       {activeTab === tab && (
         <div
           className="absolute bottom-0 left-0 right-0 h-0.5"
-          style={{ background: 'linear-gradient(90deg, transparent, #C9A94A, transparent)' }}
+          style={{ background: 'linear-gradient(90deg, transparent, #3DFF5E, transparent)' }}
         />
       )}
     </button>
@@ -54,22 +54,19 @@ const App: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg, #C9A94A, #E8C97A)' }}
+              className="w-7 h-7 rounded flex items-center justify-center flex-shrink-0"
+              style={{ background: '#3DFF5E' }}
             >
-              <svg width="13" height="13" viewBox="0 0 26 26" fill="none">
-                <circle cx="13" cy="13" r="11" stroke="rgba(0,0,0,0.7)" strokeWidth="2" />
-                <line x1="13" y1="13" x2="13" y2="6" stroke="rgba(0,0,0,0.85)" strokeWidth="2" strokeLinecap="round" />
-                <line x1="13" y1="13" x2="18" y2="13" stroke="rgba(0,0,0,0.85)" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="13" cy="13" r="1.5" fill="rgba(0,0,0,0.85)" />
-              </svg>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900, fontSize: '9px', color: '#0A0A0A', letterSpacing: '0.04em' }}>
+                DLH
+              </span>
             </div>
             <div>
               <span
-                className="font-black text-sm tracking-[0.28em] uppercase text-cronos-gold"
+                className="font-black text-sm tracking-[0.22em] uppercase text-cronos-gold"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
-                Cronos Exclusivo
+                Dando La Hora
               </span>
               <span className="text-gray-600 text-xs ml-3 hidden sm:inline">
                 Certificados de Garantia

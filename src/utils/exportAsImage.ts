@@ -2,30 +2,33 @@ import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 
 async function captureToCanvas(element: HTMLElement, scale: number): Promise<HTMLCanvasElement> {
-  // Garantir que as fontes estejam carregadas antes de capturar
   await document.fonts.ready
 
-  // Pequeno delay para garantir que o layout finalizou o render
-  await new Promise(r => setTimeout(r, 200))
+  // Delay maior para garantir que flex layouts com height explícito
+  // sejam completamente calculados pelo browser antes da captura
+  await new Promise(r => setTimeout(r, 350))
 
   return html2canvas(element, {
     scale,
     useCORS: true,
-    // allowTaint DEVE ser false quando useCORS é true — combinação errada corrompe o canvas
     allowTaint: false,
     logging: false,
     backgroundColor: '#0D0D0D',
-    // imageTimeout: 0 = aguarda indefinidamente pelas imagens (default 15000ms pode expirar)
     imageTimeout: 0,
     removeContainer: true,
+    // windowWidth/windowHeight forçam o layout a ser calculado
+    // no tamanho real do elemento, evitando reflows no clone
+    windowWidth: element.scrollWidth,
+    windowHeight: element.scrollHeight,
     onclone: (_clonedDoc, clonedElement) => {
-      // Força crossOrigin em todas as imagens do clone para evitar taint
       clonedElement.querySelectorAll('img').forEach(img => {
         img.crossOrigin = 'anonymous'
       })
-      // Remove transform scale do wrapper para capturar em tamanho nativo
+      // Garante que não há transform herdado do wrapper de escala
       clonedElement.style.transform = 'none'
       clonedElement.style.transformOrigin = 'unset'
+      clonedElement.style.margin = '0'
+      clonedElement.style.padding = clonedElement.style.padding || '44px 20px 52px'
     },
   })
 }

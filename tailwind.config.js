@@ -4,15 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Reutilizando as mesmas keys — todos os componentes
+        // herdam automaticamente a nova paleta verde da DLH
         cronos: {
-          gold: '#C9A94A',
-          'gold-light': '#E8C97A',
-          'gold-dark': '#8B6914',
-          black: '#0D0D0D',
+          gold: '#3DFF5E',
+          'gold-light': '#7BFF9A',
+          'gold-dark': '#1A8C2E',
+          black: '#0A0A0A',
           dark: '#111111',
-          'dark-2': '#1A1A1A',
-          'dark-3': '#242424',
-          silver: '#B8B8B8',
+          'dark-2': '#181818',
+          'dark-3': '#222222',
+          silver: '#777777',
         },
       },
       fontFamily: {
