@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import Form from './components/Form'
 import ReceiptPreview from './components/Receipt'
 import ExportButtons from './components/ExportButtons'
+import DLHLogo from './components/DLHLogo'
 import { useFormData } from './hooks/useFormData'
 
 type Tab = 'form' | 'preview'
@@ -53,25 +54,10 @@ const App: React.FC = () => {
       <header className="border-b border-white/5 sticky top-0 z-30 bg-cronos-black/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div
-              className="w-7 h-7 rounded flex items-center justify-center flex-shrink-0"
-              style={{ background: '#3DFF5E' }}
-            >
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900, fontSize: '9px', color: '#0A0A0A', letterSpacing: '0.04em' }}>
-                DLH
-              </span>
-            </div>
-            <div>
-              <span
-                className="font-black text-sm tracking-[0.22em] uppercase text-cronos-gold"
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
-              >
-                Dando La Hora
-              </span>
-              <span className="text-gray-600 text-xs ml-3 hidden sm:inline">
-                Certificados de Garantia
-              </span>
-            </div>
+            <DLHLogo width={72} color="#3DFF5E" />
+            <span className="text-gray-600 text-xs hidden sm:inline">
+              Certificados de Garantia
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-green-400" />

@@ -1,5 +1,6 @@
 import React from 'react'
 import { CertificateFormData } from '../../types'
+import DLHLogo from '../DLHLogo'
 
 interface Props {
   data: CertificateFormData
@@ -10,27 +11,6 @@ const GREEN       = '#3DFF5E'
 const GREEN_LIGHT = '#7BFF9A'
 const CARD_BG     = '#181818'
 
-// ── Logo DANDO LA HORA ─────────────────────────────────────────────────────
-// Recriada como JSX inline — garante render perfeito no html2canvas
-const DandoLaHoraLogo: React.FC<{ size?: number }> = ({ size = 58 }) => {
-  const lineStyle: React.CSSProperties = {
-    fontFamily: "'Montserrat', sans-serif",
-    fontSize: `${size}px`,
-    fontWeight: 900,
-    color: GREEN,
-    letterSpacing: '-0.025em',
-    lineHeight: 0.86,
-    textTransform: 'uppercase' as const,
-    display: 'block',
-    textAlign: 'center' as const,
-  }
-  return (
-    <div style={{ textAlign: 'center' }}>
-      <span style={lineStyle}>DANDO</span>
-      <span style={lineStyle}>LA HORA</span>
-    </div>
-  )
-}
 
 // ── Watch placeholder ──────────────────────────────────────────────────────
 const WatchPlaceholder: React.FC = () => (
@@ -156,7 +136,7 @@ const ReceiptPreview = React.forwardRef<HTMLDivElement, Props>(({ data }, ref) =
 
       {/* ── HEADER: Logo + badge de sucesso ── */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '30px' }}>
-        <DandoLaHoraLogo size={54} />
+        <DLHLogo width={148} color={GREEN} />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '22px' }}>
           <div style={{ width: '24px', height: '1px', background: `rgba(61,255,94,0.45)` }} />
